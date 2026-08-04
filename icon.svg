@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-white antialiased;
+  }
+  ::selection {
+    @apply bg-brand-green/30 text-white;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center font-mono text-[11px] tracking-[0.16em] uppercase text-brand-green;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-green px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,240,82,0.25)];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-medium text-neutral-200 transition-colors duration-300 hover:border-white/30 hover:text-white;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-[15px];
+  }
+
+  .section {
+    @apply py-24 md:py-32;
+  }
+
+  .section-alt {
+    @apply bg-ink-elevated;
+  }
+
+  .hero-glow {
+    @apply pointer-events-none absolute left-1/2 top-[-10%] h-[500px] w-[900px] -translate-x-1/2;
+    background: radial-gradient(ellipse at center, rgba(0, 240, 82, 0.1) 0%, rgba(0, 240, 82, 0) 65%);
+  }
+
+  .diff-card {
+    @apply h-full bg-ink p-8 transition-colors duration-300 hover:bg-[#101010];
+  }
+
+  .card-grid {
+    @apply overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07];
+  }
+
+  .service-card {
+    @apply h-full rounded-2xl border border-white/[0.07] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-green/35;
+  }
+
+  .plan-card {
+    @apply flex h-full flex-col rounded-2xl border border-white/[0.07] bg-ink p-8 transition-all duration-300 hover:-translate-y-1;
+  }
+
+  .plan-featured {
+    @apply border-brand-green/45;
+    background: linear-gradient(180deg, rgba(0, 240, 82, 0.05), transparent 40%);
+  }
+
+  .timeline-item {
+    @apply relative flex gap-6 pb-10;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    content: "";
+    @apply absolute bottom-0 left-5 top-11 w-px;
+    background: linear-gradient(to bottom, rgba(0, 240, 82, 0.3), rgba(255, 255, 255, 0.07));
+  }
+
+  .timeline-marker {
+    @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-brand-green/35 bg-brand-green/5;
+  }
+
+  .skeleton-line {
+    @apply h-2 rounded bg-white/[0.08];
+  }
+}
