@@ -1,11 +1,13 @@
 import { MessageCircle } from "lucide-react";
 import { Reveal } from "./reveal";
+import { SectionBackdrop } from "./section-backdrop";
 
 export function CTAFinal() {
   return (
     <section id="contato" className="section-alt relative overflow-hidden py-28 md:py-40">
+      <SectionBackdrop src="/backgrounds/small-business-team.png" opacity="medium" />
       <div className="hero-glow" aria-hidden="true" />
-      <div className="relative mx-auto max-w-4xl px-6 text-center md:px-8">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center md:px-8">
         <Reveal>
           <span className="eyebrow justify-center">Vamos conversar</span>
         </Reveal>

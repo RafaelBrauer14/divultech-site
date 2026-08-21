@@ -32,7 +32,7 @@
   }
 
   .section {
-    @apply py-24 md:py-32;
+    @apply relative overflow-hidden py-24 md:py-32;
   }
 
   .section-alt {
@@ -81,5 +81,76 @@
 
   .skeleton-line {
     @apply h-2 rounded bg-white/[0.08];
+  }
+
+  .section-backdrop {
+    @apply pointer-events-none absolute inset-0 isolate overflow-hidden;
+  }
+
+  .section-backdrop-image {
+    object-fit: cover;
+    opacity: 0.18;
+    filter: saturate(0.8) contrast(1.08);
+    transform: scale(2.05);
+    transform-origin: right center;
+    animation: section-photo-drift 24s ease-in-out infinite alternate;
+  }
+
+  .section-backdrop-image-medium {
+    opacity: 0.25;
+  }
+
+  .section-backdrop-reverse .section-backdrop-image {
+    transform-origin: left center;
+    animation-direction: alternate-reverse;
+  }
+
+  .section-backdrop-overlay {
+    @apply absolute inset-0;
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, 0.99) 0%, rgba(10, 10, 10, 0.92) 43%, rgba(10, 10, 10, 0.62) 100%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.68) 0%, rgba(10, 10, 10, 0.2) 50%, rgba(10, 10, 10, 0.82) 100%);
+  }
+
+  .section-backdrop-reverse .section-backdrop-overlay {
+    background:
+      linear-gradient(270deg, rgba(10, 10, 10, 0.99) 0%, rgba(10, 10, 10, 0.92) 43%, rgba(10, 10, 10, 0.62) 100%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.68) 0%, rgba(10, 10, 10, 0.2) 50%, rgba(10, 10, 10, 0.82) 100%);
+  }
+
+  .section-backdrop-grid {
+    @apply absolute inset-0 opacity-[0.08];
+    background-image: radial-gradient(rgba(0, 240, 82, 0.65) 0.7px, transparent 0.7px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(90deg, transparent 15%, black 75%);
+  }
+}
+
+@keyframes section-photo-drift {
+  from { transform: scale(2.05) translate3d(0, -1%, 0); }
+  to { transform: scale(2.15) translate3d(-1.5%, 1%, 0); }
+}
+
+@media (max-width: 767px) {
+  .section-backdrop-image {
+    opacity: 0.14;
+    transform: scale(2.35);
+  }
+
+  .section-backdrop-image-medium {
+    opacity: 0.2;
+  }
+
+  .section-backdrop-overlay,
+  .section-backdrop-reverse .section-backdrop-overlay {
+    background:
+      linear-gradient(180deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.72) 45%, rgba(10, 10, 10, 0.96) 100%),
+      linear-gradient(90deg, rgba(10, 10, 10, 0.88), rgba(10, 10, 10, 0.48));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-backdrop-image {
+    animation: none;
   }
 }

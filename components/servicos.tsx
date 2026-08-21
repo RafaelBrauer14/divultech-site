@@ -9,6 +9,7 @@ import {
   MessageSquareText,
 } from "lucide-react";
 import { Reveal } from "./reveal";
+import { SectionBackdrop } from "./section-backdrop";
 
 const services = [
   { icon: Compass, title: "Marketing Estratégico" },
@@ -24,7 +25,8 @@ const services = [
 export function Servicos() {
   return (
     <section id="servicos" className="section">
-      <div className="mx-auto max-w-content px-6 md:px-8">
+      <SectionBackdrop src="/backgrounds/small-business-team.png" reverse />
+      <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <Reveal>
           <span className="eyebrow">Serviços</span>
         </Reveal>

@@ -1,5 +1,6 @@
 import { Compass, Users2, Sparkles, MessageSquareText, RefreshCw, Heart } from "lucide-react";
 import { Reveal } from "./reveal";
+import { SectionBackdrop } from "./section-backdrop";
 
 const items = [
   {
@@ -37,7 +38,8 @@ const items = [
 export function Diferenciais() {
   return (
     <section className="section">
-      <div className="mx-auto max-w-content px-6 md:px-8">
+      <SectionBackdrop src="/backgrounds/studio-phone.png" reverse />
+      <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <Reveal>
           <span className="eyebrow">Diferenciais</span>
         </Reveal>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Reveal } from "./reveal";
 import { cn } from "@/lib/utils";
+import { SectionBackdrop } from "./section-backdrop";
 
 const faqs = [
   {
@@ -33,7 +34,8 @@ export function FAQ() {
 
   return (
     <section id="faq" className="section">
-      <div className="mx-auto max-w-3xl px-6 md:px-8">
+      <SectionBackdrop src="/backgrounds/studio-phone.png" reverse />
+      <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8">
         <Reveal>
           <span className="eyebrow">Perguntas frequentes</span>
         </Reveal>

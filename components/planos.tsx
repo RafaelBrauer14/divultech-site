@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { Reveal } from "./reveal";
 import { cn } from "@/lib/utils";
+import { SectionBackdrop } from "./section-backdrop";
 
 const plans = [
   {
@@ -49,7 +50,8 @@ const plans = [
 export function Planos() {
   return (
     <section id="planos" className="section section-alt">
-      <div className="mx-auto max-w-content px-6 md:px-8">
+      <SectionBackdrop src="/backgrounds/analytics-workspace.png" />
+      <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <Reveal>
           <span className="eyebrow">Planos</span>
         </Reveal>

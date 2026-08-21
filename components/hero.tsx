@@ -3,12 +3,14 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./reveal";
+import { SectionBackdrop } from "./section-backdrop";
 
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pb-28 pt-40 md:pb-40 md:pt-52">
+      <SectionBackdrop src="/backgrounds/studio-phone.png" opacity="medium" priority />
       <div className="hero-glow" aria-hidden="true" />
-      <div className="relative mx-auto max-w-content px-6 md:px-8">
+      <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <div className="grid items-center gap-16 md:grid-cols-[1.1fr_0.9fr]">
           <div>
             <Reveal>

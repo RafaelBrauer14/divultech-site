@@ -1,9 +1,11 @@
 import { Reveal } from "./reveal";
+import { SectionBackdrop } from "./section-backdrop";
 
 export function Filosofia() {
   return (
     <section className="section section-alt">
-      <div className="mx-auto max-w-content px-6 md:px-8">
+      <SectionBackdrop src="/backgrounds/analytics-workspace.png" />
+      <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <div className="max-w-3xl">
           <Reveal>
             <span className="eyebrow">Nossa filosofia</span>
