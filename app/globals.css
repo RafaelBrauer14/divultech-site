@@ -89,33 +89,33 @@
 
   .section-backdrop-image {
     object-fit: cover;
-    opacity: 0.18;
-    filter: saturate(0.8) contrast(1.08);
-    transform: scale(2.05);
-    transform-origin: right center;
+    opacity: 0.72;
+    filter: brightness(1.16) saturate(0.95) contrast(1.04);
+    transform: scale(1.08);
+    transform-origin: center;
     animation: section-photo-drift 24s ease-in-out infinite alternate;
   }
 
   .section-backdrop-image-medium {
-    opacity: 0.25;
+    opacity: 0.86;
   }
 
   .section-backdrop-reverse .section-backdrop-image {
-    transform-origin: left center;
-    animation-direction: alternate-reverse;
+    transform: scaleX(-1) scale(1.08);
+    animation-name: section-photo-drift-reverse;
   }
 
   .section-backdrop-overlay {
     @apply absolute inset-0;
     background:
-      linear-gradient(90deg, rgba(10, 10, 10, 0.99) 0%, rgba(10, 10, 10, 0.92) 43%, rgba(10, 10, 10, 0.62) 100%),
-      linear-gradient(180deg, rgba(10, 10, 10, 0.68) 0%, rgba(10, 10, 10, 0.2) 50%, rgba(10, 10, 10, 0.82) 100%);
+      linear-gradient(90deg, rgba(10, 10, 10, 0.97) 0%, rgba(10, 10, 10, 0.78) 42%, rgba(10, 10, 10, 0.1) 100%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.22) 0%, rgba(10, 10, 10, 0.04) 52%, rgba(10, 10, 10, 0.46) 100%);
   }
 
   .section-backdrop-reverse .section-backdrop-overlay {
     background:
-      linear-gradient(270deg, rgba(10, 10, 10, 0.99) 0%, rgba(10, 10, 10, 0.92) 43%, rgba(10, 10, 10, 0.62) 100%),
-      linear-gradient(180deg, rgba(10, 10, 10, 0.68) 0%, rgba(10, 10, 10, 0.2) 50%, rgba(10, 10, 10, 0.82) 100%);
+      linear-gradient(270deg, rgba(10, 10, 10, 0.97) 0%, rgba(10, 10, 10, 0.78) 42%, rgba(10, 10, 10, 0.1) 100%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.22) 0%, rgba(10, 10, 10, 0.04) 52%, rgba(10, 10, 10, 0.46) 100%);
   }
 
   .section-backdrop-grid {
@@ -127,25 +127,39 @@
 }
 
 @keyframes section-photo-drift {
-  from { transform: scale(2.05) translate3d(0, -1%, 0); }
-  to { transform: scale(2.15) translate3d(-1.5%, 1%, 0); }
+  from { transform: scale(1.08) translate3d(0, -0.5%, 0); }
+  to { transform: scale(1.14) translate3d(-1.25%, 0.75%, 0); }
+}
+
+@keyframes section-photo-drift-reverse {
+  from { transform: scaleX(-1) scale(1.08) translate3d(0, -0.5%, 0); }
+  to { transform: scaleX(-1) scale(1.14) translate3d(-1.25%, 0.75%, 0); }
 }
 
 @media (max-width: 767px) {
   .section-backdrop-image {
-    opacity: 0.14;
-    transform: scale(2.35);
+    opacity: 0.68;
+    transform: scale(1.16);
   }
 
   .section-backdrop-image-medium {
-    opacity: 0.2;
+    opacity: 0.82;
   }
 
-  .section-backdrop-overlay,
+  .section-backdrop-reverse .section-backdrop-image {
+    transform: scaleX(-1) scale(1.16);
+  }
+
+  .section-backdrop-overlay {
+    background:
+      linear-gradient(180deg, rgba(10, 10, 10, 0.58) 0%, rgba(10, 10, 10, 0.2) 48%, rgba(10, 10, 10, 0.7) 100%),
+      linear-gradient(90deg, rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.12));
+  }
+
   .section-backdrop-reverse .section-backdrop-overlay {
     background:
-      linear-gradient(180deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.72) 45%, rgba(10, 10, 10, 0.96) 100%),
-      linear-gradient(90deg, rgba(10, 10, 10, 0.88), rgba(10, 10, 10, 0.48));
+      linear-gradient(180deg, rgba(10, 10, 10, 0.58) 0%, rgba(10, 10, 10, 0.2) 48%, rgba(10, 10, 10, 0.7) 100%),
+      linear-gradient(270deg, rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.12));
   }
 }
 
