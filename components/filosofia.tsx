@@ -4,7 +4,11 @@ import { SectionBackdrop } from "./section-backdrop";
 export function Filosofia() {
   return (
     <section className="section section-alt">
-      <SectionBackdrop src="/backgrounds/analytics-workspace.png" />
+      <SectionBackdrop
+        src="/backgrounds/philosophy-growth.webp"
+        position="right center"
+        shade="left"
+      />
       <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <div className="max-w-3xl">
           <Reveal>

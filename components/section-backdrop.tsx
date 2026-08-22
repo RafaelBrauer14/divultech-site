@@ -6,7 +6,7 @@ type SectionBackdropProps = {
   position?: string;
   opacity?: "soft" | "medium";
   priority?: boolean;
-  reverse?: boolean;
+  shade?: "left" | "right" | "center";
 };
 
 export function SectionBackdrop({
@@ -14,10 +14,10 @@ export function SectionBackdrop({
   position = "right center",
   opacity = "soft",
   priority = false,
-  reverse = false,
+  shade = "left",
 }: SectionBackdropProps) {
   return (
-    <div className={cn("section-backdrop", reverse && "section-backdrop-reverse")} aria-hidden="true">
+    <div className={cn("section-backdrop", `section-backdrop-shade-${shade}`)} aria-hidden="true">
       <Image
         src={src}
         alt=""

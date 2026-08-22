@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { instagramUrl, siteUrl, whatsappNumber } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -23,10 +26,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://www.divultech.com.br";
-const title = "Divultech — Marketing Estratégico para Pequenos Negócios";
+const title = "Sprint Vitrine Local | Divultech";
 const description =
-  "A Divultech organiza a comunicação, fortalece a presença digital e cria estratégias sob medida para pequenos negócios crescerem. Agende um diagnóstico gratuito.";
+  "Organize o Instagram do seu negócio em até 10 dias úteis com conteúdo, calendário e uma campanha preparada para levar conversas ao WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -41,6 +43,8 @@ export const metadata: Metadata = {
     "agência de marketing",
     "gestão de redes sociais",
     "planejamento de conteúdo",
+    "Sprint Vitrine Local",
+    "marketing em Guarulhos",
     "divultech",
   ],
   authors: [{ name: "Divultech" }],
@@ -57,10 +61,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/og-image.png",
+        url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Divultech — Marketing Estratégico para Pequenos Negócios",
+        alt: "Sprint Vitrine Local da Divultech para pequenos negócios",
       },
     ],
   },
@@ -68,7 +72,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og-image.png"],
+    images: ["/og.png"],
   },
   robots: {
     index: true,
@@ -88,21 +92,55 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": ["ProfessionalService", "LocalBusiness"],
+  "@id": `${siteUrl}/#business`,
   name: "Divultech",
   alternateName: "Divultech Publicidade e Propaganda",
   description,
   url: siteUrl,
-  image: `${siteUrl}/og-image.png`,
-  priceRange: "$$",
-  areaServed: "BR",
-  sameAs: ["https://instagram.com/divultech_"],
-  makesOffer: [
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Marketing Estratégico" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Gestão de Redes Sociais" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Design" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Consultoria" } },
+  image: `${siteUrl}/og.png`,
+  telephone: `+${whatsappNumber}`,
+  priceRange: "R$ 497",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Guarulhos",
+    addressRegion: "SP",
+    addressCountry: "BR",
+  },
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Guarulhos",
+      containedInPlace: {
+        "@type": "State",
+        name: "São Paulo",
+      },
+    },
+    { "@type": "Country", name: "Brasil" },
   ],
+  sameAs: [instagramUrl],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: `+${whatsappNumber}`,
+    contactType: "customer service",
+    availableLanguage: "Portuguese",
+  },
+  makesOffer: {
+    "@type": "Offer",
+    name: "Sprint Vitrine Local",
+    url: `${siteUrl}/#planos`,
+    price: "497.00",
+    priceCurrency: "BRL",
+    itemOffered: {
+      "@type": "Service",
+      name: "Sprint Vitrine Local",
+      serviceType: "Organização de Instagram e planejamento de conteúdo",
+      description:
+        "Serviço de até 10 dias úteis com diagnóstico, organização do perfil, peças de conteúdo, Stories, calendário e preparação de campanha para WhatsApp.",
+      provider: { "@id": `${siteUrl}/#business` },
+      areaServed: "Brasil",
+    },
+  },
 };
 
 export default function RootLayout({
@@ -114,6 +152,8 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="font-sans">
         {children}
+        <Analytics />
+        <SpeedInsights />
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger

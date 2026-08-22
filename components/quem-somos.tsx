@@ -4,7 +4,11 @@ import { SectionBackdrop } from "./section-backdrop";
 export function QuemSomos() {
   return (
     <section id="quem-somos" className="section">
-      <SectionBackdrop src="/backgrounds/small-business-team.png" reverse />
+      <SectionBackdrop
+        src="/backgrounds/about-partnership.webp"
+        position="left center"
+        shade="right"
+      />
       <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <div className="grid gap-10 md:grid-cols-[0.5fr_1fr] md:gap-20">
           <Reveal>
@@ -13,18 +17,19 @@ export function QuemSomos() {
           <Reveal delay={100}>
             <div>
               <h2 className="mb-6 font-display text-3xl leading-tight tracking-tight text-white md:text-4xl">
-                Mais do que uma agência, uma parceira estratégica.
+                Estratégia próxima, com atendimento de verdade.
               </h2>
               <p className="max-w-2xl text-lg leading-relaxed text-neutral-400">
-                A Divultech nasceu para atender empreendedores que querem crescer,
-                mas ainda não têm um marketing estruturado. Nosso trabalho é
-                entender profundamente cada negócio, organizar sua comunicação e
-                fortalecer sua presença digital — construindo, junto com você,
-                uma marca preparada para crescer.
+                Eu sou Rafael, responsável pela Divultech. Atendo pequenos negócios
+                de Guarulhos e região diretamente, do diagnóstico à entrega, para
+                entender a rotina de cada empresa e organizar uma comunicação que
+                faça sentido para seus clientes.
               </p>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-400">
-                Nunca oferecemos soluções genéricas. Primeiro entendemos. Depois
-                planejamos. Depois executamos.
+                Aqui você conversa com quem planeja e executa o trabalho. Primeiro
+                entendemos o momento do negócio; depois definimos um escopo claro e
+                colocamos a estratégia em prática, sem pacotes genéricos ou promessas
+                impossíveis.
               </p>
             </div>
           </Reveal>

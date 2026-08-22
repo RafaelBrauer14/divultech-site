@@ -1,47 +1,48 @@
 import {
-  Compass,
-  ClipboardCheck,
-  Camera,
-  Video,
-  Users2,
+  UserRoundCheck,
+  LayoutTemplate,
+  GalleryHorizontal,
+  MessageCircle,
   Palette,
-  Sparkles,
-  MessageSquareText,
+  CalendarDays,
 } from "lucide-react";
 import { Reveal } from "./reveal";
 import { SectionBackdrop } from "./section-backdrop";
 
 const services = [
-  { icon: Compass, title: "Marketing Estratégico" },
-  { icon: ClipboardCheck, title: "Planejamento de Conteúdo" },
-  { icon: Camera, title: "Captação de Fotos" },
-  { icon: Video, title: "Captação de Vídeos" },
-  { icon: Users2, title: "Gestão de Redes Sociais" },
-  { icon: Palette, title: "Design" },
-  { icon: Sparkles, title: "Criação de Conteúdo" },
-  { icon: MessageSquareText, title: "Consultoria" },
+  { icon: UserRoundCheck, title: "Perfil mais claro e profissional", text: "Bio, links e chamada para ação organizados." },
+  { icon: Palette, title: "Direção visual coerente", text: "Uma presença reconhecível, sem aparência genérica." },
+  { icon: GalleryHorizontal, title: "Conteúdo pronto para usar", text: "Peças, carrossel, promocional, Stories e textos." },
+  { icon: CalendarDays, title: "15 dias de direção", text: "Calendário para manter consistência depois da entrega." },
+  { icon: LayoutTemplate, title: "Campanha estruturada", text: "Mensagem, oferta e próximos passos conectados." },
+  { icon: MessageCircle, title: "WhatsApp preparado", text: "Uma abordagem mais clara para receber conversas e pedidos." },
 ];
 
 export function Servicos() {
   return (
     <section id="servicos" className="section">
-      <SectionBackdrop src="/backgrounds/small-business-team.png" reverse />
+      <SectionBackdrop
+        src="/backgrounds/services-production.webp"
+        position="center"
+        shade="center"
+      />
       <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <Reveal>
-          <span className="eyebrow">Serviços</span>
+          <span className="eyebrow">Na prática</span>
         </Reveal>
         <Reveal delay={80}>
           <h2 className="mb-14 mt-6 max-w-xl font-display text-3xl tracking-tight text-white md:text-4xl">
-            Tudo o que sua marca precisa para crescer com organização.
+            O que muda na sua presença digital.
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 50}>
               <div className="service-card">
                 <s.icon size={22} strokeWidth={1.6} className="mb-4 text-brand-green" />
-                <h3 className="font-display text-base leading-snug text-white">{s.title}</h3>
+                <h3 className="mb-2 font-display text-base leading-snug text-white">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-neutral-400">{s.text}</p>
               </div>
             </Reveal>
           ))}

@@ -26,15 +26,16 @@ normalmente em qualquer ambiente com acesso à internet.
 ## Antes de publicar
 
 - [ ] Confirmar/trocar o link do Instagram (`@divultech_`) nesses mesmos arquivos.
-- [ ] Trocar `https://www.divultech.com.br` pelo domínio real em
-      `app/layout.tsx`, `app/sitemap.ts` e `app/robots.ts`.
-- [ ] Adicionar uma imagem real em `public/og-image.png` (1200x630) para o
-      compartilhamento em redes sociais (Open Graph / Twitter Card).
+- [x] Usar a URL atual `https://divultech-site.vercel.app` como canonical,
+      com suporte a domínio futuro por `NEXT_PUBLIC_SITE_URL`.
+- [x] Adicionar `public/og.png` (1200x630) para compartilhamento em WhatsApp,
+      Instagram, LinkedIn e outras redes.
 - [ ] Se houver logotipo oficial em arquivo (SVG/PNG), substituir o wordmark
       recriado em `components/logo.tsx`.
-- [ ] Trocar as fotos ilustrativas do Hero (atualmente um elemento gráfico
-      abstrato) por fotos reais da empresa/fundador, conforme o briefing pede
-      evitar imagens de banco de imagens.
+- [x] Aplicar fotografias próprias para cada seção, com tratamento responsivo.
+- [x] Direcionar a página para a Sprint Vitrine Local e levar os CTAs ao
+      WhatsApp com mensagem preenchida.
+- [x] Ativar Web Analytics, Speed Insights e eventos do funil na Vercel.
 
 ## Estrutura
 
