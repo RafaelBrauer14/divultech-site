@@ -1,125 +1,52 @@
-import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+# Divultech — Site Oficial
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
+Landing page em Next.js (App Router) + TypeScript + Tailwind CSS + Framer Motion + lucide-react.
 
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-  display: "swap",
-});
+## Rodar localmente
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-mono",
-  display: "swap",
-});
+```bash
+npm install
+npm run dev
+```
 
-const siteUrl = "https://www.divultech.com.br";
-const title = "Divultech — Marketing Estratégico para Pequenos Negócios";
-const description =
-  "A Divultech organiza a comunicação, fortalece a presença digital e cria estratégias sob medida para pequenos negócios crescerem. Agende um diagnóstico gratuito.";
+Abra http://localhost:3000
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: title,
-    template: "%s | Divultech",
-  },
-  description,
-  keywords: [
-    "marketing estratégico",
-    "marketing para pequenos negócios",
-    "agência de marketing",
-    "gestão de redes sociais",
-    "planejamento de conteúdo",
-    "divultech",
-  ],
-  authors: [{ name: "Divultech" }],
-  creator: "Divultech",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: siteUrl,
-    siteName: "Divultech",
-    title,
-    description,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Divultech — Marketing Estratégico para Pequenos Negócios",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-};
+## Build de produção
 
-export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  width: "device-width",
-  initialScale: 1,
-};
+```bash
+npm run build
+npm start
+```
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Divultech",
-  alternateName: "Divultech Publicidade e Propaganda",
-  description,
-  url: siteUrl,
-  image: `${siteUrl}/og-image.png`,
-  priceRange: "$$",
-  areaServed: "BR",
-  sameAs: ["https://instagram.com/divultech_"],
-  makesOffer: [
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Marketing Estratégico" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Gestão de Redes Sociais" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Design" } },
-    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Consultoria" } },
-  ],
-};
+O build foi validado neste ambiente (compila e gera todas as páginas estáticas
+sem erros). A única dependência externa em build-time são as fontes do Google
+(Space Grotesk, Inter, JetBrains Mono) via `next/font/google` — funcionam
+normalmente em qualquer ambiente com acesso à internet.
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body className="font-sans">
-        {children}
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </body>
-    </html>
-  );
-}
+## Antes de publicar
+
+- [ ] Confirmar/trocar o link do Instagram (`@divultech_`) nesses mesmos arquivos.
+- [x] Usar a URL atual `https://divultech-site.vercel.app` como canonical,
+      com suporte a domínio futuro por `NEXT_PUBLIC_SITE_URL`.
+- [x] Adicionar `public/og.png` (1200x630) para compartilhamento em WhatsApp,
+      Instagram, LinkedIn e outras redes.
+- [ ] Se houver logotipo oficial em arquivo (SVG/PNG), substituir o wordmark
+      recriado em `components/logo.tsx`.
+- [x] Aplicar fotografias próprias para cada seção, com tratamento responsivo.
+- [x] Direcionar a página para a Sprint Vitrine Local e levar os CTAs ao
+      WhatsApp com mensagem preenchida.
+- [x] Ativar Web Analytics, Speed Insights e eventos do funil na Vercel.
+
+## Estrutura
+
+```
+app/            rotas, layout, SEO (sitemap, robots, metadata), estilos globais
+components/     todas as seções da página (Hero, Método, Planos, FAQ etc.)
+lib/            utilitário cn() para classes condicionais
+```
+
+## Paleta e tipografia
+
+- Preto `#0a0a0a` / cinza elevado `#121212`, branco, verde `#00f052` (só como
+  destaque — CTAs, ícones, glow).
+- Display: Space Grotesk · Corpo: Inter · Rótulos/mono: JetBrains Mono.

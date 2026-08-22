@@ -1,5 +1,6 @@
 import { MessageCircle, Instagram } from "lucide-react";
 import { Logo } from "./logo";
+import { WhatsAppLink } from "./whatsapp-link";
 
 export function Footer() {
   return (
@@ -8,21 +9,19 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
             <Logo />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-neutral-500">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-neutral-400">
               Marketing estratégico para pequenos negócios que querem crescer de
               verdade.
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
-            <a
-              href="https://wa.me/5511912467500"
-              target="_blank"
-              rel="noopener noreferrer"
+            <WhatsAppLink
+              source="footer"
               className="flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-brand-green"
             >
               <MessageCircle size={16} /> WhatsApp
-            </a>
+            </WhatsAppLink>
             <a
               href="https://instagram.com/divultech_"
               target="_blank"

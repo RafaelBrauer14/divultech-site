@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-ink text-white antialiased;
+  }
+  ::selection {
+    @apply bg-brand-green/30 text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00f052;
+    outline-offset: 4px;
+  }
+
+  main > section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  main > section:not(#top) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center font-mono text-[11px] tracking-[0.16em] uppercase text-brand-green;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-green px-6 py-3 text-sm font-semibold text-ink transition-[transform,box-shadow,background-color] duration-[240ms] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,240,82,0.25)];
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-neutral-200 transition-colors duration-[240ms] hover:border-white/40 hover:text-white;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-[15px];
+  }
+
+  .section {
+    @apply relative overflow-hidden py-24 md:py-32;
+  }
+
+  .section-alt {
+    @apply bg-ink-elevated;
+  }
+
+  .hero-glow {
+    @apply pointer-events-none absolute left-1/2 top-[-10%] h-[500px] w-[900px] -translate-x-1/2;
+    background: radial-gradient(ellipse at center, rgba(0, 240, 82, 0.1) 0%, rgba(0, 240, 82, 0) 65%);
+  }
+
+  .diff-card {
+    @apply h-full bg-ink p-8 transition-colors duration-[240ms] hover:bg-[#101010];
+  }
+
+  .card-grid {
+    @apply overflow-hidden rounded-2xl border border-white/[0.12] bg-white/[0.07];
+  }
+
+  .service-card {
+    @apply h-full rounded-2xl border border-white/[0.12] p-6 transition-[transform,border-color] duration-[240ms] hover:-translate-y-1 hover:border-brand-green/40;
+  }
+
+  .plan-card {
+    @apply flex h-full flex-col rounded-2xl border border-white/[0.12] bg-ink p-8 transition-[transform,border-color] duration-[240ms] hover:-translate-y-1;
+  }
+
+  .plan-featured {
+    @apply border-brand-green/45;
+    background: linear-gradient(180deg, rgba(0, 240, 82, 0.05), transparent 40%);
+  }
+
+  .timeline-item {
+    @apply relative flex gap-6 pb-10;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    content: "";
+    @apply absolute bottom-0 left-5 top-11 w-px;
+    background: linear-gradient(to bottom, rgba(0, 240, 82, 0.3), rgba(255, 255, 255, 0.07));
+  }
+
+  .timeline-marker {
+    @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-brand-green/35 bg-brand-green/5;
+  }
+
+  .skeleton-line {
+    @apply h-2 rounded bg-white/[0.08];
+  }
+
+  .section-backdrop {
+    @apply pointer-events-none absolute inset-0 isolate overflow-hidden;
+  }
+
+  .section-backdrop-image {
+    object-fit: cover;
+    opacity: 0.64;
+    filter: brightness(1.06) saturate(0.92) contrast(1.04);
+    transform: scale(1.03);
+    transform-origin: center;
+    animation: none;
+  }
+
+  #top .section-backdrop-image {
+    animation: section-photo-drift 24s ease-in-out infinite alternate;
+  }
+
+  /* The hero and final invitation carry the strongest photography; reading-heavy
+     sections stay quieter so the image supports instead of competing with copy. */
+  .section .section-backdrop-image {
+    opacity: 0.54;
+  }
+
+  #metodo .section-backdrop-image,
+  #servicos .section-backdrop-image {
+    opacity: 0.62;
+  }
+
+  #faq .section-backdrop-image {
+    opacity: 0.5;
+  }
+
+  .section-backdrop-image-medium {
+    opacity: 0.78;
+  }
+
+  .section-backdrop-overlay {
+    @apply absolute inset-0;
+  }
+
+  .section-backdrop-shade-left .section-backdrop-overlay {
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.62) 44%, rgba(10, 10, 10, 0.06) 100%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.14) 0%, rgba(10, 10, 10, 0.02) 52%, rgba(10, 10, 10, 0.38) 100%);
+  }
+
+  .section-backdrop-shade-right .section-backdrop-overlay {
+    background:
+      linear-gradient(270deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.62) 44%, rgba(10, 10, 10, 0.06) 100%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.14) 0%, rgba(10, 10, 10, 0.02) 52%, rgba(10, 10, 10, 0.38) 100%);
+  }
+
+  .section-backdrop-shade-center .section-backdrop-overlay {
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, 0.16) 0%, rgba(10, 10, 10, 0.68) 50%, rgba(10, 10, 10, 0.16) 100%),
+      linear-gradient(180deg, rgba(10, 10, 10, 0.2) 0%, rgba(10, 10, 10, 0.06) 50%, rgba(10, 10, 10, 0.42) 100%);
+  }
+
+  .section-backdrop-grid {
+    @apply absolute inset-0 opacity-[0.05];
+    background-image: radial-gradient(rgba(0, 240, 82, 0.65) 0.7px, transparent 0.7px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(90deg, transparent 15%, black 75%);
+  }
+}
+
+@keyframes section-photo-drift {
+  from { transform: scale(1.03) translate3d(0, -0.35%, 0); }
+  to { transform: scale(1.08) translate3d(-0.8%, 0.55%, 0); }
+}
+
+@media (max-width: 767px) {
+  .section-backdrop-image {
+    opacity: 0.58;
+    transform: scale(1.08);
+  }
+
+  .section-backdrop-image-medium {
+    opacity: 0.72;
+  }
+
+  #top .section-backdrop-image {
+    object-position: 72% center !important;
+  }
+
+  #quem-somos .section-backdrop-image {
+    object-position: 32% center !important;
+  }
+
+  #metodo .section-backdrop-image {
+    object-position: 68% center !important;
+  }
+
+  #servicos .section-backdrop-image,
+  #planos .section-backdrop-image,
+  #faq .section-backdrop-image {
+    object-position: center !important;
+  }
+
+  #contato .section-backdrop-image {
+    object-position: 70% center !important;
+  }
+
+  .section-backdrop-shade-left .section-backdrop-overlay,
+  .section-backdrop-shade-right .section-backdrop-overlay,
+  .section-backdrop-shade-center .section-backdrop-overlay {
+    background:
+      linear-gradient(180deg, rgba(10, 10, 10, 0.54) 0%, rgba(10, 10, 10, 0.24) 48%, rgba(10, 10, 10, 0.68) 100%),
+      linear-gradient(90deg, rgba(10, 10, 10, 0.34), rgba(10, 10, 10, 0.14));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  #top .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .section-backdrop-image {
+    animation: none;
+  }
+
+  #top [style*="conic-gradient"] {
+    transform: none !important;
+  }
+}

@@ -1,33 +1,46 @@
-import { Reveal } from "./reveal";
+import type { Config } from "tailwindcss";
 
-export function QuemSomos() {
-  return (
-    <section id="quem-somos" className="section">
-      <div className="mx-auto max-w-content px-6 md:px-8">
-        <div className="grid gap-10 md:grid-cols-[0.5fr_1fr] md:gap-20">
-          <Reveal>
-            <span className="eyebrow">Quem somos</span>
-          </Reveal>
-          <Reveal delay={100}>
-            <div>
-              <h2 className="mb-6 font-display text-3xl leading-tight tracking-tight text-white md:text-4xl">
-                Mais do que uma agência, uma parceira estratégica.
-              </h2>
-              <p className="max-w-2xl text-lg leading-relaxed text-neutral-400">
-                A Divultech nasceu para atender empreendedores que querem crescer,
-                mas ainda não têm um marketing estruturado. Nosso trabalho é
-                entender profundamente cada negócio, organizar sua comunicação e
-                fortalecer sua presença digital — construindo, junto com você,
-                uma marca preparada para crescer.
-              </p>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-400">
-                Nunca oferecemos soluções genéricas. Primeiro entendemos. Depois
-                planejamos. Depois executamos.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
+const config: Config = {
+  darkMode: "class",
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        ink: {
+          DEFAULT: "#0a0a0a",
+          elevated: "#121212",
+        },
+        brand: {
+          green: "#00f052",
+        },
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "sans-serif"],
+        sans: ["var(--font-body)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
+      },
+      maxWidth: {
+        content: "72rem",
+      },
+      keyframes: {
+        spin: {
+          to: { transform: "rotate(360deg)" },
+        },
+        pulse: {
+          "0%, 100%": { opacity: "0.3" },
+          "50%": { opacity: "1" },
+        },
+      },
+      animation: {
+        "scan-spin": "spin 6s linear infinite",
+        "pulse-dot": "pulse 1.6s ease-in-out infinite",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
