@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/og.png",
+      url: "/og.webp",
         width: 1200,
         height: 630,
         alt: "Sprint Vitrine Local da Divultech para pequenos negócios",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og.png"],
+    images: ["/og.webp"],
   },
   robots: {
     index: true,
