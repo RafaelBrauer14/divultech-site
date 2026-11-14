@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
+import { whatsappLink, type SiteContent } from "@/lib/content";
 import { WhatsAppLink } from "./whatsapp-link";
 
-export function StickyWhatsApp() {
+export function StickyWhatsApp({ content }: { content: SiteContent }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -42,11 +43,12 @@ export function StickyWhatsApp() {
       aria-hidden={!visible}
     >
       <WhatsAppLink
+        href={whatsappLink(content)}
         source="sticky_mobile"
         className="btn-primary min-h-12 w-full justify-center shadow-[0_14px_40px_rgba(0,0,0,0.55)]"
         tabIndex={visible ? 0 : -1}
       >
-        <MessageCircle size={18} aria-hidden="true" /> Agendar Diagnóstico
+        <MessageCircle size={18} aria-hidden="true" /> {content["contato.botao"]}
       </WhatsAppLink>
     </div>
   );

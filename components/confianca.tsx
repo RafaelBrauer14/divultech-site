@@ -1,30 +1,28 @@
+import type { SiteContent } from "@/lib/content";
 import { MapPin, MessageCircle, UserRound } from "lucide-react";
 import { Reveal } from "./reveal";
 import { SectionBackdrop } from "./section-backdrop";
+import { whatsappLink } from "@/lib/content";
 import { WhatsAppLink } from "./whatsapp-link";
 
-const trustPoints = [
-  {
-    icon: UserRound,
-    title: "Atendimento direto",
-    description:
-      "Você fala com Rafael, responsável por entender, planejar e acompanhar a entrega.",
-  },
-  {
-    icon: MapPin,
-    title: "Guarulhos e região",
-    description:
-      "Uma parceria próxima, pensada para a realidade dos pequenos negócios locais.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Escopo transparente",
-    description:
-      "Prazo, entregas, revisão e investimento definidos antes de o trabalho começar.",
-  },
-];
-
-export function Confianca() {
+export function Confianca({ content }: { content: SiteContent }) {
+  const trustPoints = [
+    {
+      icon: UserRound,
+      title: content["confianca.title1"],
+      description: content["confianca.description1"],
+    },
+    {
+      icon: MapPin,
+      title: content["confianca.title2"],
+      description: content["confianca.description2"],
+    },
+    {
+      icon: MessageCircle,
+      title: content["confianca.title3"],
+      description: content["confianca.description3"],
+    },
+  ];
   return (
     <section className="section section-alt" aria-labelledby="confianca-title">
       <SectionBackdrop
@@ -34,55 +32,37 @@ export function Confianca() {
       />
       <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <Reveal>
-          <span className="eyebrow">Quem cuida do seu projeto</span>
+          <span className="eyebrow">{content["confianca.texto1"]}</span>
         </Reveal>
         <Reveal delay={80}>
           <div className="mt-6 grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
             <h2
               id="confianca-title"
               className="font-display text-3xl leading-tight tracking-tight text-white md:text-4xl"
-            >
-              A Divultech tem nome, contato direto e responsabilidade.
-            </h2>
-            <p className="max-w-2xl text-lg leading-relaxed text-neutral-400">
-              Nada de depoimentos inventados ou resultados garantidos. Rafael conduz
-              cada projeto com conversa direta, entregas bem definidas e acompanhamento
-              próximo do início ao fim.
-            </p>
+            >{content["confianca.texto2"]}</h2>
+            <p className="max-w-2xl text-lg leading-relaxed text-neutral-400">{content["confianca.texto3"]}</p>
           </div>
         </Reveal>
 
         <Reveal delay={140}>
           <div className="mt-12 grid overflow-hidden rounded-2xl border border-white/[0.12] bg-black/45 backdrop-blur-md md:grid-cols-2">
             <article className="border-b border-white/[0.1] p-6 md:border-b-0 md:border-r md:p-8">
-              <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-green">
-                Exemplo demonstrativo · Bio
-              </div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-green">{content["confianca.texto4"]}</div>
               <div className="mt-6 grid gap-3 text-sm">
                 <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-neutral-400">
-                  <span className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-                    Antes
-                  </span>
-                  Doces, bolos e encomendas. Chame no direct.
-                </div>
+                  <span className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-neutral-400">{content["confianca.texto5"]}</span>{content["confianca.texto6"]}</div>
                 <div className="rounded-xl border border-brand-green/25 bg-brand-green/[0.05] p-4 text-neutral-200">
-                  <span className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-brand-green">
-                    Depois
-                  </span>
-                  Bolos artesanais em Guarulhos para comemorações especiais. Consulte sabores e datas pelo WhatsApp.
-                </div>
+                  <span className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-brand-green">{content["confianca.texto7"]}</span>{content["confianca.texto8"]}</div>
               </div>
             </article>
 
             <article className="p-6 md:p-8">
-              <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-green">
-                Exemplo demonstrativo · Calendário
-              </div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-brand-green">{content["confianca.texto9"]}</div>
               <div className="mt-6 space-y-3">
                 {[
-                  ["SEG", "Apresente o produto e seu diferencial"],
-                  ["QUA", "Mostre bastidores e processo"],
-                  ["SEX", "Faça uma oferta com próximo passo claro"],
+                  ["SEG", content["confianca.item1"]],
+                  ["QUA", content["confianca.item2"]],
+                  ["SEX", content["confianca.item3"]],
                 ].map(([day, content]) => (
                   <div key={day} className="flex items-center gap-4 rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
                     <span className="font-mono text-[10px] tracking-wider text-brand-green">{day}</span>
@@ -112,8 +92,8 @@ export function Confianca() {
 
         <Reveal delay={360}>
           <div className="mt-10 flex justify-center">
-            <WhatsAppLink source="trust" className="btn-primary">
-              Agendar Diagnóstico
+            <WhatsAppLink href={whatsappLink(content)} source="trust" className="btn-primary">
+              {content["contato.botao"]}
             </WhatsAppLink>
           </div>
         </Reveal>

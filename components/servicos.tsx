@@ -1,24 +1,26 @@
+import type { SiteContent } from "@/lib/content";
 import {
   UserRoundCheck,
   LayoutTemplate,
   GalleryHorizontal,
   MessageCircle,
+  Star,
   Palette,
   CalendarDays,
 } from "lucide-react";
 import { Reveal } from "./reveal";
 import { SectionBackdrop } from "./section-backdrop";
 
-const services = [
-  { icon: UserRoundCheck, title: "Perfil mais claro e profissional", text: "Bio, links e chamada para ação organizados." },
-  { icon: Palette, title: "Direção visual coerente", text: "Uma presença reconhecível, sem aparência genérica." },
-  { icon: GalleryHorizontal, title: "Conteúdo pronto para usar", text: "Peças, carrossel, promocional, Stories e textos." },
-  { icon: CalendarDays, title: "15 dias de direção", text: "Calendário para manter consistência depois da entrega." },
-  { icon: LayoutTemplate, title: "Campanha estruturada", text: "Mensagem, oferta e próximos passos conectados." },
-  { icon: MessageCircle, title: "WhatsApp preparado", text: "Uma abordagem mais clara para receber conversas e pedidos." },
-];
-
-export function Servicos() {
+export function Servicos({ content }: { content: SiteContent }) {
+  const services = [
+    { icon: UserRoundCheck, title: content["servicos.title1"], text: content["servicos.text1"] },
+    { icon: Palette, title: content["servicos.title2"], text: content["servicos.text2"] },
+    { icon: GalleryHorizontal, title: content["servicos.title3"], text: content["servicos.text3"] },
+    { icon: CalendarDays, title: content["servicos.title4"], text: content["servicos.text4"] },
+    { icon: LayoutTemplate, title: content["servicos.title5"], text: content["servicos.text5"] },
+    { icon: MessageCircle, title: content["servicos.title6"], text: content["servicos.text6"] },
+    { icon: Star, title: content["servicos.nfcTitulo"], text: content["servicos.nfcTexto"] },
+  ];
   return (
     <section id="servicos" className="section">
       <SectionBackdrop
@@ -28,12 +30,10 @@ export function Servicos() {
       />
       <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <Reveal>
-          <span className="eyebrow">Na prática</span>
+          <span className="eyebrow">{content["servicos.texto1"]}</span>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mb-14 mt-6 max-w-xl font-display text-3xl tracking-tight text-white md:text-4xl">
-            O que muda na sua presença digital.
-          </h2>
+          <h2 className="mb-14 mt-6 max-w-xl font-display text-3xl tracking-tight text-white md:text-4xl">{content["servicos.texto2"]}</h2>
         </Reveal>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

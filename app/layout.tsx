@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import { instagramUrl, siteUrl, whatsappNumber } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -49,9 +49,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Divultech" }],
   creator: "Divultech",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -90,59 +87,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": ["ProfessionalService", "LocalBusiness"],
-  "@id": `${siteUrl}/#business`,
-  name: "Divultech",
-  alternateName: "Divultech Publicidade e Propaganda",
-  description,
-  url: siteUrl,
-  image: `${siteUrl}/og.png`,
-  telephone: `+${whatsappNumber}`,
-  priceRange: "R$ 497",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Guarulhos",
-    addressRegion: "SP",
-    addressCountry: "BR",
-  },
-  areaServed: [
-    {
-      "@type": "City",
-      name: "Guarulhos",
-      containedInPlace: {
-        "@type": "State",
-        name: "São Paulo",
-      },
-    },
-    { "@type": "Country", name: "Brasil" },
-  ],
-  sameAs: [instagramUrl],
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: `+${whatsappNumber}`,
-    contactType: "customer service",
-    availableLanguage: "Portuguese",
-  },
-  makesOffer: {
-    "@type": "Offer",
-    name: "Sprint Vitrine Local",
-    url: `${siteUrl}/#planos`,
-    price: "497.00",
-    priceCurrency: "BRL",
-    itemOffered: {
-      "@type": "Service",
-      name: "Sprint Vitrine Local",
-      serviceType: "Organização de Instagram e planejamento de conteúdo",
-      description:
-        "Serviço de até 10 dias úteis com diagnóstico, organização do perfil, peças de conteúdo, Stories, calendário e preparação de campanha para WhatsApp.",
-      provider: { "@id": `${siteUrl}/#business` },
-      areaServed: "Brasil",
-    },
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -154,11 +98,6 @@ export default function RootLayout({
         {children}
         <Analytics />
         <SpeedInsights />
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
       </body>
     </html>
   );

@@ -1,14 +1,14 @@
+import type { SiteContent } from "@/lib/content";
 import { Reveal } from "./reveal";
 import { SectionBackdrop } from "./section-backdrop";
 
-const steps = [
-  { n: "01", title: "Diagnóstico", text: "Entendemos seu negócio, seu público, seu perfil e três concorrentes." },
-  { n: "02", title: "Direção", text: "Organizamos a mensagem, a bio, o caminho para o WhatsApp e o calendário." },
-  { n: "03", title: "Criação", text: "Produzimos as peças, Stories, textos e a campanha da sua vitrine digital." },
-  { n: "04", title: "Entrega e ajuste", text: "Apresentamos tudo, aplicamos uma rodada consolidada e deixamos os próximos passos claros." },
-];
-
-export function Metodo() {
+export function Metodo({ content }: { content: SiteContent }) {
+  const steps = [
+    { n: "01", title: content["metodo.title1"], text: content["metodo.text1"] },
+    { n: "02", title: content["metodo.title2"], text: content["metodo.text2"] },
+    { n: "03", title: content["metodo.title3"], text: content["metodo.text3"] },
+    { n: "04", title: content["metodo.title4"], text: content["metodo.text4"] },
+  ];
   return (
     <section id="metodo" className="section section-alt">
       <SectionBackdrop
@@ -19,12 +19,10 @@ export function Metodo() {
       />
       <div className="relative z-10 mx-auto max-w-content px-6 md:px-8">
         <Reveal>
-          <span className="eyebrow">Método Divultech</span>
+          <span className="eyebrow">{content["metodo.texto1"]}</span>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mb-16 mt-6 max-w-xl font-display text-3xl tracking-tight text-white md:text-4xl">
-            Da conversa inicial à vitrine pronta em até 10 dias úteis.
-          </h2>
+          <h2 className="mb-16 mt-6 max-w-xl font-display text-3xl tracking-tight text-white md:text-4xl">{content["metodo.texto2"]}</h2>
         </Reveal>
 
         <div>

@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
+import { whatsappLink, type SiteContent } from "@/lib/content";
 import { WhatsAppLink } from "./whatsapp-link";
+
+const menuKeys = ["marca.menu1", "marca.menu2", "marca.menu3", "marca.menu4", "marca.menu5"] as const;
 
 const links = [
   { href: "#quem-somos", label: "Quem somos" },
@@ -14,7 +17,7 @@ const links = [
   { href: "#faq", label: "Perguntas" },
 ];
 
-export function Nav() {
+export function Nav({ content }: { content: SiteContent }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
@@ -79,11 +82,11 @@ export function Nav() {
       <div className="mx-auto max-w-content px-6 md:px-8">
         <div className="flex h-20 items-center justify-between">
           <a href="#top" onClick={() => setOpen(false)} aria-label="Divultech — página inicial">
-            <Logo />
+            <Logo name={content["marca.nome"]} tagline={content["marca.descritor"]} />
           </a>
 
           <nav className="hidden items-center gap-9 md:flex">
-            {links.map((l) => (
+            {links.map((l, i) => (
               <a
                 key={l.href}
                 href={l.href}
@@ -95,13 +98,13 @@ export function Nav() {
                     : "text-neutral-300 after:w-0",
                 )}
               >
-                {l.label}
+                {content[menuKeys[i]]}
               </a>
             ))}
           </nav>
 
-          <WhatsAppLink source="nav_desktop" className="btn-primary hidden md:inline-flex">
-            Agendar Diagnóstico
+          <WhatsAppLink href={whatsappLink(content)} source="nav_desktop" className="btn-primary hidden md:inline-flex">
+            {content["contato.botao"]}
           </WhatsAppLink>
 
           <button
@@ -126,7 +129,7 @@ export function Nav() {
         )}
       >
         <div className="flex flex-col gap-1 px-6 pb-8 pt-2">
-          {links.map((l) => (
+          {links.map((l, i) => (
             <a
               key={l.href}
               href={l.href}
@@ -138,16 +141,17 @@ export function Nav() {
                 active === l.href ? "text-brand-green" : "text-white",
               )}
             >
-              {l.label}
+              {content[menuKeys[i]]}
             </a>
           ))}
           <WhatsAppLink
+            href={whatsappLink(content)}
             source="nav_mobile"
             onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
             className="btn-primary mt-6 justify-center"
           >
-            Agendar Diagnóstico
+            {content["contato.botao"]}
           </WhatsAppLink>
         </div>
       </div>

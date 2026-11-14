@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteContent } from "@/lib/content";
+
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Reveal } from "./reveal";
@@ -7,42 +9,41 @@ import { cn } from "@/lib/utils";
 import { SectionBackdrop } from "./section-backdrop";
 import { track } from "@vercel/analytics";
 
-const faqs = [
-  {
-    q: "Quanto custa a Sprint Vitrine Local?",
-    a: "A condição de lançamento para os 3 primeiros clientes é R$ 497 à vista ou 2x de R$ 265. O pagamento pode ser dividido em 50% para iniciar e 50% antes da entrega final.",
-  },
-  {
-    q: "O que preciso enviar para começar?",
-    a: "Depois do diagnóstico, pedimos as informações do negócio, acessos e materiais necessários para produzir o conteúdo. O prazo começa quando esse material estiver completo.",
-  },
-  {
-    q: "Fotos e vídeos estão incluídos?",
-    a: "A Sprint usa os materiais enviados pelo cliente e inclui a criação das peças previstas no escopo. Quando uma captação presencial for necessária, ela é avaliada e combinada separadamente antes do início.",
-  },
-  {
-    q: "A Divultech publica o conteúdo no meu perfil?",
-    a: "A Sprint entrega o conteúdo e o calendário organizados para uso. Publicação e gestão contínua não fazem parte desta entrega pontual e podem ser avaliadas depois do primeiro ciclo.",
-  },
-  {
-    q: "O investimento em anúncios está incluído?",
-    a: "Não. A Sprint prepara a comunicação e a campanha, mas qualquer verba de mídia é separada e só será considerada se fizer sentido para o negócio.",
-  },
-  {
-    q: "Quantas alterações posso pedir?",
-    a: "Está incluída uma rodada consolidada de revisão. Assim, você reúne os ajustes de uma vez e a entrega continua dentro do prazo combinado.",
-  },
-  {
-    q: "A Sprint garante vendas?",
-    a: "Não. O trabalho organiza sua presença digital e prepara conteúdos para incentivar conversas e pedidos, mas não promete uma quantidade específica de vendas.",
-  },
-  {
-    q: "O atendimento é presencial ou remoto?",
-    a: "O diagnóstico pode ser feito remotamente. A Divultech atende diretamente a partir de Guarulhos e alinha qualquer necessidade presencial antes do início.",
-  },
-];
-
-export function FAQ() {
+export function FAQ({ content }: { content: SiteContent }) {
+  const faqs = [
+    {
+      q: content["faq.q1"],
+      a: content["faq.a1"],
+    },
+    {
+      q: content["faq.q2"],
+      a: content["faq.a2"],
+    },
+    {
+      q: content["faq.q3"],
+      a: content["faq.a3"],
+    },
+    {
+      q: content["faq.q4"],
+      a: content["faq.a4"],
+    },
+    {
+      q: content["faq.q5"],
+      a: content["faq.a5"],
+    },
+    {
+      q: content["faq.q6"],
+      a: content["faq.a6"],
+    },
+    {
+      q: content["faq.q7"],
+      a: content["faq.a7"],
+    },
+    {
+      q: content["faq.q8"],
+      a: content["faq.a8"],
+    },
+  ];
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -54,12 +55,10 @@ export function FAQ() {
       />
       <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8">
         <Reveal>
-          <span className="eyebrow">Perguntas frequentes</span>
+          <span className="eyebrow">{content["faq.texto1"]}</span>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mb-12 mt-6 font-display text-3xl tracking-tight text-white md:text-4xl">
-            Dúvidas comuns antes de começar.
-          </h2>
+          <h2 className="mb-12 mt-6 font-display text-3xl tracking-tight text-white md:text-4xl">{content["faq.texto2"]}</h2>
         </Reveal>
 
         <div className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
